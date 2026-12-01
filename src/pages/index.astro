@@ -1,0 +1,292 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Photo from '../components/Photo.astro';
+import Mark from '../components/Mark.astro';
+import Icon from '../components/Icon.astro';
+import { site, beats, steps, season, crewNotes, price, faq, familiar } from '../data/site';
+
+import boulder from '../assets/photos/boulder.jpg';
+import dumplings from '../assets/photos/dumplings.jpg';
+import hello from '../assets/photos/hello.jpg';
+import hike from '../assets/photos/hike.jpg';
+import games from '../assets/photos/games.jpg';
+import wrap from '../assets/photos/wrap.jpg';
+---
+<Base>
+  <Header slot="header" />
+
+  <!-- Hero: the promise -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap grid hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title">
+          <span class="line" data-intro>Come as a stranger.</span>
+          <span class="line" data-intro>Leave with <span class="hl" data-hl>a crew.</span></span>
+        </h1>
+        <p class="hero__lead" data-intro>
+          We put 10 to 12 strangers in a crew for an 8-week season, with one planned quest a week. Bouldering,
+          dumpling night, a sunrise hike, games night. You bring yourself. We bring the plan.
+        </p>
+        <div class="hero__ctas" data-intro>
+          <a class="btn" href={site.appUrl}>Get placed <Icon name="arrow-right" /></a>
+          <a class="link" href="#how">How it works <Icon name="arrow-right" class="rot-down" /></a>
+        </div>
+        <ul class="hero__facts" aria-label="The short version" data-intro>
+          <li class="chip"><Mark /> Ages 20 to 45</li>
+          <li class="chip"><Mark /> 10 to 12 per crew</li>
+          <li class="chip"><Mark /> One night a week, 8 weeks</li>
+        </ul>
+      </div>
+      <div class="hero__media" data-intro-media>
+        <Photo
+          src={boulder}
+          alt="Concept image: three friends at an indoor bouldering wall, one in a tomato red Strangers for Now beanie laughing mid high-five, another with a hand-logo chalk bag."
+          icon="bouldering"
+          caption="Week 1: bouldering"
+          ratio="4 / 5"
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 66vw, 32vw"
+          eager
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature: twelve strangers become one crew -->
+  <section class="stage on-dark" id="idea" aria-labelledby="idea-title" data-stage>
+    <div class="stage__pin">
+      <div class="stage__field" data-field aria-hidden="true">
+        {Array.from({ length: 12 }, () => <span class="stage__hand"><Mark /></span>)}
+      </div>
+      <div class="wrap grid stage__inner stage__layout">
+        <div class="stage__copy">
+          <h2 class="sr-only" id="idea-title">12 strangers. One plan a week. Eight weeks.</h2>
+          <p class="stage__count"><span class="label" data-week>Week 1 of 8</span></p>
+          <ol class="beats">
+            {beats.map((b, i) => (
+              <li class={`beat${i === 0 ? ' is-on' : ''}`} data-beat={i}>
+                <p class="beat__line" aria-hidden="true">{b.line}</p>
+                <p class="beat__note">{b.note}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="stage__crew-static" aria-hidden="true">
+          {Array.from({ length: 12 }, () => <Mark />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personality: sound familiar? -->
+  <section class="section familiar" aria-labelledby="familiar-title">
+    <div class="wrap grid familiar__grid">
+      <div class="familiar__head">
+        <h2 class="h2" id="familiar-title" data-reveal>Sound familiar?</h2>
+        <p class="lede" data-reveal>Making friends as an adult is not a personality problem. It is a logistics problem. Nobody hands you a crew after school ends.</p>
+      </div>
+      <ul class="familiar__list">
+        {familiar.map((f) => (
+          <li class="fam" data-reveal>
+            <span class="fam__mark"><Mark /></span>
+            <span class="fam__text">{f}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="familiar__punch" data-reveal>Good news. You are exactly who crews are made of.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section how" id="how" aria-labelledby="how-title">
+    <div class="wrap grid how__grid">
+      <div class="how__head">
+        <h2 class="h2" id="how-title" data-reveal>Plans first. Friends follow.</h2>
+        <p class="lede" data-reveal>Small talk is optional. Dumplings are not. The activity is the excuse, and the excuse works because it comes back every week.</p>
+        <Photo
+          src={dumplings}
+          alt="Concept image: dumpling night at a wooden kitchen table, a man in a Strangers for Now sweatshirt holding up a very lumpy dumpling while a friend laughs."
+          icon="dumplings"
+          caption="Week 2: dumpling night"
+          ratio="4 / 5"
+          sizes="(max-width: 1024px) 90vw, 30vw"
+        />
+      </div>
+      <ol class="how__steps">
+        {steps.map((s, i) => (
+          <li class="step" data-reveal>
+            <span class="step__n" aria-hidden="true">{i + 1}<span class="dot">.</span></span>
+            <h3 class="step__title">{s.title}</h3>
+            <p class="step__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- The season -->
+  <section class="section season" id="season" aria-labelledby="season-title">
+    <div class="wrap">
+      <div class="season__head">
+        <h2 class="h2" id="season-title" data-reveal>One season.<br />Eight quests.</h2>
+        <p class="lede" data-reveal>An example season. Your crew’s quests depend on what you all pick, and Week 7 is up for a vote.</p>
+      </div>
+      <ol class="weeks" data-weeks>
+        {season.map((q) => (
+          <li class={`week week--${q.week}`} style={`--c: var(--${q.color})`}>
+            <div class="week__tile">
+              <span class="week__fill" data-fill></span>
+              <span class="week__num" aria-hidden="true">{q.week}</span>
+              <span class="week__badge" data-pop><Icon name={q.icon} /></span>
+            </div>
+            <p class="week__meta">
+              <span class="label">Week {q.week} · {q.kind}</span>
+              <span class="week__name">{q.name}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <div class="grid season__foot">
+        <Photo
+          src={wrap}
+          alt="Concept image: friends in Strangers for Now caps, beanies and sweatshirts clinking glasses under string lights at an end-of-season party."
+          icon="wrap-party"
+          caption="Week 8: the Wrap"
+          ratio="3 / 2"
+          sizes="(max-width: 1024px) 92vw, 56vw"
+          widths={[640, 960, 1400, 1920]}
+        />
+        <div class="season__note">
+          <h3 data-reveal>Week 8 is a party, not a goodbye.</h3>
+          <p data-reveal>The season ends at the Wrap with a recap card made to be shared. Then it is the crew’s call: plenty of crews keep the group chat, the Wednesday, and the bad dumpling jokes.</p>
+          <a class="link" href={site.appUrl} data-reveal>See a season in the app <Icon name="arrow-up-right" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The crew -->
+  <section class="section crew" aria-labelledby="crew-title">
+    <div class="wrap grid crew__grid">
+      <div class="crew__head">
+        <h2 class="h2" id="crew-title" data-reveal>A crew, not a crowd.</h2>
+        <p class="lede" data-reveal>Big mixers are for business cards. A crew is twelve people you actually get to know, one quest at a time.</p>
+      </div>
+      <div class="crew__collage">
+        <Photo
+          class="crew__a"
+          src={hello}
+          alt="Concept image: a woman in a tomato red Strangers for Now beanie and cream sweatshirt waving hello with a big grin in a warm cafe."
+          caption="The First Hello"
+          ratio="4 / 5"
+          sizes="(max-width: 860px) 92vw, 52vw"
+        />
+        <Photo
+          class="crew__b"
+          src={hike}
+          alt="Concept image: four friends laughing on a forest trail at sunrise, one in a tomato red Strangers for Now cap."
+          icon="sunrise-hike"
+          caption="Week 5: sunrise hike"
+          ratio="3 / 2"
+          sizes="(max-width: 860px) 80vw, 32vw"
+          widths={[480, 800, 1200]}
+        />
+        <Photo
+          class="crew__c"
+          src={games}
+          alt="Concept image: games night in a cafe, a woman in a Strangers for Now beanie celebrating a winning move while two friends groan and laugh."
+          icon="board-games"
+          caption="Week 4: games night"
+          ratio="1 / 1"
+          sizes="(max-width: 860px) 80vw, 32vw"
+          widths={[480, 800, 1200]}
+        />
+        <div class="crew__notes">
+          {crewNotes.map((n) => (
+            <div class="note" data-reveal>
+              <h3>{n.title}</h3>
+              <p>{n.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price -->
+  <section class="section price on-dark" id="price" aria-labelledby="price-title">
+    <div class="wrap grid price__grid">
+      <div class="price__head">
+        <h2 class="h2" id="price-title" data-reveal>Less than a gym you don’t go to.</h2>
+        <p class="lede" data-reveal>One season, eight quests, one crew. Pay monthly or pay once. Either way it stops after two payments, because this is not a subscription.</p>
+      </div>
+      <div class="plans">
+        {price.plans.map((p) => (
+          <div class="plan" data-reveal>
+            {p.badge && <span class="plan__badge">{p.badge}</span>}
+            <p class="plan__detail">{p.detail}</p>
+            <p class="plan__amount">{p.amount}</p>
+            <p class="plan__unit">{p.unit}</p>
+            <p class="plan__note">{p.note}</p>
+          </div>
+        ))}
+      </div>
+      <div class="price__lists">
+        <div data-reveal>
+          <h3>What you get</h3>
+          <ul class="ticks">
+            {price.included.map((t) => <li><Icon name="check" />{t}</li>)}
+          </ul>
+        </div>
+        <div data-reveal>
+          <h3>The small print, in big words</h3>
+          <ul class="ticks">
+            {price.small.map((t) => <li><Icon name="check" />{t}</li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="price__cta" data-reveal>
+        <a class="btn" href={site.appUrl}>Get placed <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap grid faq__grid">
+      <div class="faq__head">
+        <h2 class="h2" id="faq-title" data-reveal>Fair questions.</h2>
+      </div>
+      <div class="faq__list">
+        {faq.map((f) => (
+          <details class="qa">
+            <summary>{f.q}<span class="qa__toggle" aria-hidden="true"><Icon name="plus" /></span></summary>
+            <p class="qa__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final call -->
+  <section class="section final" aria-labelledby="final-title">
+    <div class="wrap grid final__grid">
+      <div class="final__copy">
+        <h2 class="final__title" id="final-title" data-reveal>Find your Wednesday people.</h2>
+        <p data-reveal>Or your Thursday people. Every crew meets on the same night all season, so pick the one that already feels free.</p>
+        <a class="btn btn--ink" href={site.appUrl} data-reveal>Get placed <Icon name="arrow-right" /></a>
+      </div>
+      <div class="final__mark" data-final-mark>
+        <Mark />
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>
+
+<script>
+  import { initMotion } from '../scripts/motion';
+  initMotion();
+</script>

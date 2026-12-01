@@ -1,0 +1,15 @@
+---
+// The "Hello" mark, inlined from the exported brand artwork (brand/kit/01-logo/svg/mark).
+// Only the fill colour is swapped to currentColor, exactly like the kit's colourways.
+// Never redraw, rotate, mirror or outline it.
+import raw from '../assets/logo/hello-mark-tomato.svg?raw';
+
+interface Props { class?: string; label?: string }
+const { class: cls = '', label } = Astro.props;
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+const svg = raw
+  .replace(/<\?xml[^>]*\?>\s*/, '')
+  .replaceAll('#FF4D2E', 'currentColor')
+  .replace('<svg ', `<svg class="mark ${cls}" ${a11y} `);
+---
+<Fragment set:html={svg} />

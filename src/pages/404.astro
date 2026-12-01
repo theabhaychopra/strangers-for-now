@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Mark from '../components/Mark.astro';
+import Icon from '../components/Icon.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Page not found | Strangers for Now" description="This page is still a stranger. Head back to the start." noindex>
+  <Header slot="header" />
+  <section class="lost">
+    <div class="wrap grid lost__grid">
+      <div class="lost__copy">
+        <p class="label">Error 404</p>
+        <h1 class="lost__title">This page is a stranger.</h1>
+        <p class="lede">We looked everywhere. It never showed up to quest night. The rest of the site is right where you left it.</p>
+        <a class="btn" href={base}>Back to the start <Icon name="arrow-right" /></a>
+      </div>
+      <div class="lost__mark"><Mark /></div>
+    </div>
+  </section>
+  <Footer slot="footer" />
+</Base>
+
+<style>
+  .lost { padding: calc(var(--header-h) + 64px) 0 120px; min-height: 80svh; display: flex; align-items: center; }
+  .lost__grid { align-items: center; row-gap: 40px; width: 100%; }
+  .lost__copy { grid-column: 1 / span 7; }
+  .lost__title { margin-top: 16px; font-size: clamp(3rem, 8vw, 8rem); letter-spacing: -0.05em; line-height: 0.9; }
+  .lost .lede { margin: 28px 0 32px; }
+  .lost__mark { grid-column: 9 / span 4; color: var(--tomato); }
+  .lost__mark :global(.mark) { width: 100%; height: auto; max-width: 320px; margin-left: auto; }
+  @media (max-width: 860px) { .lost__copy { grid-column: 1 / -1; } .lost__mark { grid-column: 7 / -1; grid-row: 1; } }
+</style>

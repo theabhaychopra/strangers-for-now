@@ -1,0 +1,27 @@
+---
+// Tabler icons (MIT): quest icons from the brand kit (brand/kit/08-icons) plus a few UI glyphs
+// from the same set. 24px grid, 2px stroke, round ends. Colour follows currentColor.
+const files = import.meta.glob('../assets/icons/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+const ui: Record<string, string> = {
+  'arrow-right': '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',
+  'arrow-up-right': '<path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/>',
+  plus: '<path d="M12 5l0 14"/><path d="M5 12l14 0"/>',
+  menu: '<path d="M4 8l16 0"/><path d="M4 16l16 0"/>',
+  x: '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
+  check: '<path d="M5 12l5 5l10 -10"/>',
+};
+
+interface Props { name: string; class?: string }
+const { name, class: cls = '' } = Astro.props;
+const open = `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">`;
+let svg = '';
+if (ui[name]) svg = `${open}${ui[name]}</svg>`;
+else {
+  const file = files[`../assets/icons/${name}.svg`];
+  if (!file) throw new Error(`Unknown icon: ${name}`);
+  const inner = file.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  svg = `${open}${inner}</svg>`;
+}
+---
+<Fragment set:html={svg} />

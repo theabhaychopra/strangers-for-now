@@ -1,0 +1,39 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  icon?: string;
+  caption?: string;
+  ratio?: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  class?: string;
+}
+const { src, alt, icon, caption, ratio, sizes = '(max-width: 860px) 100vw, 50vw', widths = [480, 800, 1200, 1600], eager = false, class: cls = '' } = Astro.props;
+---
+<figure class={`photo ${cls}`} data-photo>
+  <div class="photo__frame" style={ratio ? `aspect-ratio:${ratio}` : undefined} data-photo-frame>
+    <Picture
+      src={src}
+      alt={alt}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      widths={widths.filter((w) => w <= src.width)}
+      sizes={sizes}
+      quality={72}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+    />
+  </div>
+  {icon && <span class="photo__badge" data-pop><Icon name={icon} /></span>}
+  <figcaption class="photo__cap">
+    {caption && <strong>{caption}</strong>}
+    <span class="photo__tag">AI concept image</span>
+  </figcaption>
+</figure>
