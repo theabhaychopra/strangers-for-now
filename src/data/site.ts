@@ -5,7 +5,7 @@ export const site = {
   name: 'Strangers for Now',
   title: 'Strangers for Now | Come as a stranger. Leave with a crew.',
   description:
-    'Get placed in a crew of 10 to 12 strangers for an 8-week season. One planned quest a week: bouldering, dumpling night, a sunrise hike, games night. Plans first. Friends follow.',
+    'Get placed in a crew of 10 to 12 strangers for an 8-week season. One planned quest a week, from bouldering to dumpling night. Plans first. Friends follow.',
   appUrl: 'https://strangers-for-now.pages.dev',
 };
 

@@ -169,8 +169,8 @@ main:focus { outline: none; }
   .header__nav .btn { display: none; }
 }
 @media (min-width: 861px) { .header__actions { display: none; } }
-.header__logo { transition: translate 0.35s var(--ease); }
-@media (hover: hover) { .header__logo:hover { translate: 0 -2px; } }
+.header__logo img { transition: scale 0.35s var(--ease), rotate 0.35s var(--ease); transform-origin: 12% 70%; }
+@media (hover: hover) { .header__logo:hover img { scale: 1.06; } }
 
 /* ---------- Hero ---------- */
 .hero { padding: calc(var(--header-h) + clamp(28px, 6vw, 72px)) 0 clamp(56px, 8vw, 112px); }
